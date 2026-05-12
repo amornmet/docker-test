@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  prometheus:
+    build: ./prometheus
+    container_name: prometheus-custom
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./data/prometheus_data:/prometheus
+    restart: always
+
+  grafana:
+    build: ./grafana
+    container_name: grafana-custom
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data/grafana_data:/var/lib/grafana
+    environment:
+      - GF_INSTALL_PLUGINS=grafana-clock-panel
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    restart: always
+
+  node-exporter:
+    build: ./node-exporter
+    container_name: node-exporter-custom
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.ignored-mount-points=^/(sys|proc|dev|host|etc)($$|/)'
+    restart: always
+
+networks:
+  default:
+    name: monitoring-network
