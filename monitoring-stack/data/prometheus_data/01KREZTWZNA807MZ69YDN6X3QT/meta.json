@@ -1,0 +1,18 @@
+{
+	"ulid": "01KREZTWZNA807MZ69YDN6X3QT",
+	"minTime": 1778608810068,
+	"maxTime": 1778616000000,
+	"stats": {
+		"numSamples": 417600,
+		"numFloatSamples": 417600,
+		"numSeries": 870,
+		"numChunks": 3528
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01KREZTWZNA807MZ69YDN6X3QT"
+		]
+	},
+	"version": 1
+}
